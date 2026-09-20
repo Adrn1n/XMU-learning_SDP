@@ -1,0 +1,4 @@
+文本嵌入模型测试结果
+====================
+模型: text-embedding-v2
+结果: 失败: 'dict' object has no attribute 'embeddings'

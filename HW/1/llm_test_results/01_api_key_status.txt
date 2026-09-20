@@ -1,0 +1,2 @@
+  DASHSCOPE_API_KEY: 已配置
+  OPENAI_COMPAT_KEY: 已配置

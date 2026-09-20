@@ -1,0 +1,268 @@
+{
+  "crawl_info": {
+    "target": "厦门大学招生网-本科生招生",
+    "base_url": "https://zs.xmu.edu.cn",
+    "crawl_time": "2026-09-12T08:46:15.889283",
+    "total_pages": 43
+  },
+  "pages": [
+    {
+      "url": "https://zs.xmu.edu.cn/bks.htm",
+      "title": "本科生-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:05.602776",
+      "source": "预设列表"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/bks/zsdt.htm",
+      "title": "招生动态-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:06.687110",
+      "source": "预设列表"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/bks/zszc.htm",
+      "title": "招生政策-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:07.759590",
+      "source": "预设列表"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/bks/zsjh.htm",
+      "title": "招生计划-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:08.810705",
+      "source": "预设列表"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/bks/wnlq.htm",
+      "title": "往年录取-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:09.883594",
+      "source": "预设列表"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/bks/tslzs.htm",
+      "title": "特殊类招生-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:10.974280",
+      "source": "预设列表"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/bks/tslzs/wylbss.htm",
+      "title": "外语类保送生-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:12.030857",
+      "source": "预设列表"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/bks/tslzs/gspydd.htm",
+      "title": "高水平运动队-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:13.105885",
+      "source": "预设列表"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/bks/tslzs/bslqydy.htm",
+      "title": "保送录取运动员-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:14.191521",
+      "source": "预设列表"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/bks/tslzs/qjjh.htm",
+      "title": "强基计划-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:15.263046",
+      "source": "预设列表"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/bks/tslzs/ysl.htm",
+      "title": "艺术类-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:16.343778",
+      "source": "预设列表"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/bks/tslzs/gxzxjh_fhjh_.htm",
+      "title": "高校专项计划（凤凰计划）-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:17.407744",
+      "source": "预设列表"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/bks/tslzs/ydxldz.htm",
+      "title": "运动训练单招-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:18.471687",
+      "source": "预设列表"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/bks/bkzsyxlxfs.htm",
+      "title": "本科招生院系联系方式-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:19.588741",
+      "source": "预设列表"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/bks/bkzyjs.htm",
+      "title": "本科专业介绍-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:20.651628",
+      "source": "预设列表"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/zsxc.htm",
+      "title": "招生宣传-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:21.719401",
+      "source": "预设列表"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/zsxc/mlsd/smxq.htm",
+      "title": "思明校区-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:22.803910",
+      "source": "预设列表"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/zsxc/mlsd/xaxq.htm",
+      "title": "翔安校区-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:23.870334",
+      "source": "预设列表"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/zsxc/mlsd/zzxq.htm",
+      "title": "漳州校区-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:24.925479",
+      "source": "预设列表"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/zsxc/mlsd/mlxyfx.htm",
+      "title": "马来西亚分校-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:25.988087",
+      "source": "预设列表"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/zsxc/xszbap.htm",
+      "title": "线上直播安排-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:27.046079",
+      "source": "预设列表"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/zsxc/xxxjxc.htm",
+      "title": "线下宣讲行程-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:28.128792",
+      "source": "预设列表"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/zsxc/lxfs.htm",
+      "title": "联系方式-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:29.192967",
+      "source": "预设列表"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/bks/tslzs/wylbss.htm#0",
+      "title": "外语类保送生-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:54.428303",
+      "source": "链接发现"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/bks/tslzs/gspydd.htm#0",
+      "title": "高水平运动队-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:55.497864",
+      "source": "链接发现"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/info/2201/29911.htm",
+      "title": "《百年强国之路，追寻物理之光》厦门大学2024年“走学院，探一流”系列招生宣传——物理科学与技术学院-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:56.579878",
+      "source": "链接发现"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/zsxc.htm#",
+      "title": "招生宣传-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:57.629414",
+      "source": "链接发现"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/bks/zsjh.htm#",
+      "title": "招生计划-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:58.690762",
+      "source": "链接发现"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/zsxc/lxfs.htm#",
+      "title": "联系方式-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:45:59.781618",
+      "source": "链接发现"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/info/1053/32342.htm",
+      "title": "厦门大学2025年高校专项计划（凤凰计划）招生简章-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:46:00.877169",
+      "source": "链接发现"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/info/2211/30011.htm",
+      "title": "《仁心仁术，逐梦医厦》厦门大学2024年“走学院，探一流”系列招生宣传——医学院-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:46:01.947055",
+      "source": "链接发现"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/bks/bkzyjs.htm#",
+      "title": "本科专业介绍-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:46:03.026100",
+      "source": "链接发现"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/info/2201/29941.htm",
+      "title": "《外柔内刚，文圆质方》厦门大学2024年“走学院，探一流”系列招生宣传——外文学院-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:46:04.124123",
+      "source": "链接发现"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/info/1112/6894.htm",
+      "title": "厦门大学2023年强基计划宣讲安排（持续更新中）-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:46:05.188746",
+      "source": "链接发现"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/bks/tslzs/ydxldz.htm#",
+      "title": "运动训练单招-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:46:06.251778",
+      "source": "链接发现"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/zsxc/mlsd/smxq.htm#0",
+      "title": "思明校区-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:46:07.335230",
+      "source": "链接发现"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/zsxc/mlsd/mlxyfx.htm#",
+      "title": "马来西亚分校-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:46:08.409262",
+      "source": "链接发现"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/info/2201/29961.htm",
+      "title": "《“数”海风华，梦之启航》厦门大学2024年“走学院，探一流”系列招生宣传——数学科学学院-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:46:09.492996",
+      "source": "链接发现"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/bks/tslzs/5.htm",
+      "title": "特殊类招生-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:46:10.579193",
+      "source": "链接发现"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/bks/tslzs/gxzxjh_fhjh_.htm#0",
+      "title": "高校专项计划（凤凰计划）-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:46:11.671673",
+      "source": "链接发现"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/bks/zszc/1.htm",
+      "title": "招生政策-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:46:12.750095",
+      "source": "链接发现"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/bks/tslzs/qjjh.htm#",
+      "title": "强基计划-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:46:13.800399",
+      "source": "链接发现"
+    },
+    {
+      "url": "https://zs.xmu.edu.cn/info/1042/33322.htm",
+      "title": "厦门大学2025年本科招生专业大类设置方案-厦门大学招生网",
+      "crawl_time": "2026-09-12T08:46:14.888456",
+      "source": "链接发现"
+    }
+  ]
+}

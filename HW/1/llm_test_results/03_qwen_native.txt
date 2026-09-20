@@ -1,0 +1,5 @@
+Qwen 原生模式测试结果
+======================
+模型: qwen-plus
+API Key: 已配置
+结果: 失败: 'NoneType' object is not subscriptable
