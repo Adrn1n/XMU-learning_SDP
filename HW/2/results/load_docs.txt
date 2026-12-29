@@ -1,0 +1,49 @@
+LangChain 文档加载接口测试
+============================================================
+TextLoader(txt) | 文档数=1 | 总字符数=6365
+TextLoader(md) | 文档数=1 | 总字符数=913
+BSHTMLLoader(html) | 文档数=1 | 总字符数=3362
+PyPDFLoader(pdf) | 文档数=15 | 总字符数=6393
+PyMuPDFLoader(pdf) | 文档数=15 | 总字符数=6393
+OCR自定义加载器(pdf带ocr) | 文档数=2 | 总字符数=1579
+
+各文件级明细：
+
+[TextLoader(txt)]
+   source=/workspace/2/data/test.txt
+   page=?
+   内容开头: 国家教育考试违规处理办法 | （2004年5月19日中华人民共和国教育部令第18号发
+
+[TextLoader(md)]
+   source=/workspace/2/data/test.md
+   page=?
+   内容开头:  |  |  | - https://pytorch.org/tutorials/inter
+
+[BSHTMLLoader(html)]
+   source=/workspace/2/data/test.html
+   page=?
+   内容开头:  |  |  |  |  |  |  |  |  | 厦门大学创意与创新学院2026年招生简章-厦门大学招生网 |  |  | 
+
+[PyPDFLoader(pdf)]
+   source=/workspace/2/data/test.pdf
+   page=0
+   内容开头: 国家教育考试违规处理办法 | （2004年5月19日中华人民共和国教育部令第18号发
+   source=/workspace/2/data/test.pdf
+   page=1
+   内容开头: 承办国家教育考试的各级教育考试机构负责有关考试的具体 | 实施，依据本办法，负责对考
+
+[PyMuPDFLoader(pdf)]
+   source=/workspace/2/data/test.pdf
+   page=0
+   内容开头: 国家教育考试违规处理办法 | （2004年5月19日中华人民共和国教育部令第18号发
+   source=/workspace/2/data/test.pdf
+   page=1
+   内容开头: 承办国家教育考试的各级教育考试机构负责有关考试的具体 | 实施，依据本办法，负责对考
+
+[OCR自定义加载器(pdf带ocr)]
+   source=/workspace/2/data/test_ocr.pdf
+   page=1
+   内容开头: 授权范围类型：校级审核合同 | SGTYHT/24-JS-004技术服务合同 | 合同编
+   source=/workspace/2/data/test_ocr.pdf
+   page=2
+   内容开头: 授权范围类型：校级审核合同 | SGTYHT/24-JS-004技术服务合同 | 合同编

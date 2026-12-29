@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OneKey 聚合云 — 管理后台</title>
+<style>
+  :root{
+    --brand:#6366f1; --brand-dark:#4f46e5; --ink:#0f172a; --muted:#64748b;
+    --line:#e2e8f0; --bg:#f8fafc; --card:#ffffff; --success:#10b981; --warn:#f59e0b;
+    --danger:#ef4444; --shadow:0 1px 3px 0 rgb(0 0 0 / 0.08),0 1px 2px 0 rgb(0 0 0 / 0.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans SC",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+  a{color:var(--brand);text-decoration:none}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;border:1px solid transparent;font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;background:#fff;color:var(--ink)}
+  .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+  .btn-primary{background:var(--brand);color:#fff;border-color:var(--brand-dark)}
+  .btn-primary:hover{background:var(--brand-dark)}
+  .btn-outline{border-color:var(--line);background:#fff}
+  .btn-outline:hover{border-color:var(--brand);color:var(--brand)}
+  .btn-sm{padding:6px 10px;font-size:12px}
+  .btn-danger{background:#fef2f2;color:var(--danger);border-color:#fecaca}
+  .btn-danger:hover{background:var(--danger);color:#fff}
+  input,select{display:block;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:13px;color:var(--ink)}
+  input:focus,select:focus{outline:none;border-color:var(--brand)}
+  .table-wrap{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;padding:12px 14px;color:var(--muted);font-weight:600;background:#fbfcfd;border-bottom:1px solid var(--line)}
+  td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:#fbfcfd}
+  .badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600}
+  .badge-active{background:#dcfce7;color:#166534}
+  .badge-pending{background:#fef3c7;color:#92400e}
+  .badge-suspended{background:#fee2e2;color:#991b1b}
+  .badge-inactive{background:#e2e8f0;color:#475569}
+  .pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600}
+  .pill-openai{background:#e0e7ff;color:#3730a3}
+  .pill-anthropic{background:#fce7f3;color:#9d174d}
+  .pill-azure{background:#e0f7fa;color:#006064}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+  .grid{display:grid;gap:16px}
+  .grid-cols-4{grid-template-columns:repeat(4,1fr)}
+  .grid-cols-3{grid-template-columns:repeat(3,1fr)}
+  .grid-cols-2{grid-template-columns:repeat(2,1fr)}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .stat .v{font-size:28px;font-weight:700;margin:6px 0 2px}
+  .stat .l{font-size:12px;color:var(--muted)}
+  .stat .delta{font-size:12px;color:var(--success);font-weight:600}
+  .hdr{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink)}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--success);box-shadow:0 0 0 4px rgba(16,185,129,0.2)}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:240px;background:var(--card);border-right:1px solid var(--line);z-index:20;display:flex;flex-direction:column}
+  .sidebar .logo{padding:20px 18px;font-weight:700;font-size:17px;color:var(--ink);border-bottom:1px solid var(--line)}
+  .nav{flex:1;overflow-y:auto;padding:10px 0}
+  .nav a{display:flex;align-items:center;gap:12px;padding:10px 18px;color:var(--muted);font-size:14px;border-left:3px solid transparent}
+  .nav a:hover{background:#f1f5f9;color:var(--brand)}
+  .nav a.active{background:#ede9fe;color:var(--brand-dark);border-left-color:var(--brand)}
+  .main{margin-left:240px;padding:24px}
+  .page{display:none}
+  .page.active{display:block}
+  .section-title{font-size:16px;font-weight:700;margin-bottom:10px;color:var(--ink)}
+  .section-sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+  .toolbar{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .modal{position:fixed;inset:0;background:rgba(15,23,42,.35);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .modal.open{display:flex}
+  .modal .box{background:var(--card);border-radius:12px;width:100%;max-width:460px;padding:24px;box-shadow:0 10px 25px -5px rgb(0 0 0 / 0.15)}
+  .modal h3{margin-bottom:16px;font-size:16px}
+  .form-row{margin-bottom:14px}
+  .form-row label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .25s;z-index:200;pointer-events:none}
+  .toast.show{opacity:1}
+  .empty{text-align:center;color:var(--muted);padding:30px}
+  @media (max-width:768px){.sidebar{transform:translateX(-100%)}.main{margin-left:0;padding:12px}.grid-cols-4,.grid-cols-3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="logo">OneKey 聚合云</div>
+  <nav class="nav">
+    <a href="#overview" class="nav-item active" onclick="show('overview')">概览</a>
+    <a href="#users" class="nav-item" onclick="show('users')">用户管理</a>
+    <a href="#api-keys" class="nav-item" onclick="show('apiKeys')">API 密钥</a>
+    <a href="#account-pool" class="nav-item" onclick="show('accountPool')">账号池</a>
+    <a href="#strategies" class="nav-item" onclick="show('strategies')">调度策略</a>
+    <a href="#requests" class="nav-item" onclick="show('requests')">请求记录</a>
+    <a href="#billing" class="nav-item" onclick="show('billing')">账单管理</a>
+    <a href="#recharges" class="nav-item" onclick="show('recharges')">充值记录</a>
+    <a href="#config" class="nav-item" onclick="show('config')">系统配置</a>
+  </nav>
+  <div style="padding:16px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)">v1.0.0 · 管理后台</div>
+</div>
+
+<div class="main">
+  <div class="hdr">
+    <div class="brand">OneKey 聚合云 — 管理后台</div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span id="apiStatus" style="font-size:12px;color:var(--muted)">连接后台中…</span>
+      <button class="btn btn-outline btn-sm" onclick="location.reload()">刷新</button>
+    </div>
+  </div>
+
+  <div id="page-overview" class="page active">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <div><div class="section-title">控制台概览</div><div class="section-sub">系统运行状态与关键指标（数据来自后端 API /api/stats）</div></div>
+      <button class="btn btn-primary" onclick="loadStats()">刷新数据</button>
+    </div>
+    <div class="grid grid-cols-4" id="statsGrid">
+      <div class="stat"><div class="l">用户总数</div><div class="v" id="s-users">-</div></div>
+      <div class="stat"><div class="l">API 密钥</div><div class="v" id="s-apikeys">-</div></div>
+      <div class="stat"><div class="l">请求总数</div><div class="v" id="s-requests">-</div></div>
+      <div class="stat"><div class="l">总消耗</div><div class="v" id="s-cost">-</div></div>
+    </div>
+    <div style="margin-top:20px" class="card">
+      <div class="section-title">快速操作</div>
+      <div class="toolbar">
+        <button class="btn btn-primary" onclick="show('users')">新增用户</button>
+        <button class="btn btn-primary" onclick="show('apiKeys')">创建密钥</button>
+        <button class="btn btn-outline" onclick="show('accountPool')">查看账号池</button>
+        <button class="btn btn-outline" onclick="show('requests')">查看请求记录</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-users" class="page">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div><div class="section-title">用户管理</div><div class="section-sub">管理平台用户、角色与状态</div></div>
+      <button class="btn btn-primary" onclick="openUserModal()">+ 新增用户</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:60px">ID</th><th>用户名</th><th>邮箱</th><th>姓名</th><th style="width:120px">角色</th><th style="width:110px">状态</th><th style="width:150px">创建时间</th><th style="width:110px">操作</th></tr></thead>
+        <tbody id="usersBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="page-apiKeys" class="page">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div><div class="section-title">API 密钥</div><div class="section-sub">为用户创建与管理调用密钥</div></div>
+      <button class="btn btn-primary" onclick="openKeyModal()">+ 创建密钥</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:60px">ID</th><th>密钥</th><th>用户</th><th>描述</th><th style="width:100px">状态</th><th style="width:150px">创建时间</th><th style="width:120px">操作</th></tr></thead>
+        <tbody id="keysBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="page-accountPool" class="page">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div><div class="section-title">账号池</div><div class="section-sub">模型供应商账号与配额使用</div></div>
+      <button class="btn btn-primary" onclick="openPoolModal()">+ 添加账号</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:60px">ID</th><th>类型</th><th>账号 ID</th><th style="width:130px">使用率</th><th style="width:120px">状态</th><th style="width:130px">配额</th><th style="width:120px">操作</th></tr></thead>
+        <tbody id="poolBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="page-strategies" class="page">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div><div class="section-title">调度策略</div><div class="sub">请求分发至账号池的策略配置</div></div>
+      <button class="btn btn-primary" onclick="openStrategyModal()">+ 新增策略</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:60px">ID</th><th>名称</th><th>描述</th><th>策略配置</th><th style="width:100px">状态</th><th style="width:120px">操作</th></tr></thead>
+        <tbody id="strategiesBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="page-requests" class="page">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div><div class="section-title">请求记录</div><div class="section-sub">最近的 API 调用日志</div></div>
+      <button class="btn btn-outline" onclick="loadRequests()">刷新</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:60px">ID</th><th>接口</th><th>方法</th><th style="width:90px">状态码</th><th style="width:110px">耗时</th><th style="width:100px">费用</th><th style="width:150px">时间</th></tr></thead>
+        <tbody id="requestsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="page-billing" class="page">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div><div class="section-title">账单管理</div><div class="section-sub">用户周期账单与支付状态</div></div>
+      <button class="btn btn-primary" onclick="openBillingModal()">+ 新增账单</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:60px">ID</th><th>用户</th><th>账期</th><th>请求数</th><th>总金额</th><th style="width:110px">状态</th><th style="width:120px">操作</th></tr></thead>
+        <tbody id="billingBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="page-recharges" class="page">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div><div class="section-title">充值记录</div><div class="section-sub">用户充值与交易流水</div></div>
+      <button class="btn btn-primary" onclick="openRechargeModal()">+ 新增充值</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:60px">ID</th><th>用户</th><th>金额</th><th>支付方式</th><th>交易号</th><th style="width:100px">状态</th><th style="width:150px">时间</th></tr></thead>
+        <tbody id="rechargesBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="page-config" class="page">
+    <div style="margin-bottom:14px"><div class="section-title">系统配置</div><div class="section-sub">全局参数配置</div></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:60px">ID</th><th>配置 Key</th><th>配置值</th><th>描述</th><th style="width:150px">更新时间</th><th style="width:110px">操作</th></tr></thead>
+        <tbody id="configBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- user modal -->
+<div class="modal" id="userModal">
+  <div class="box">
+    <h3 id="userModalTitle">新增用户</h3>
+    <div class="form-row"><label>用户名</label><input id="uUsername" placeholder="例如 alice"></div>
+    <div class="form-row"><label>邮箱</label><input id="uEmail" type="email" placeholder="alice@onekey.cloud"></div>
+    <div class="form-row"><label>密码（将哈希存储）</label><input id="uPassword" placeholder="••••••••"></div>
+    <div class="form-row"><label>姓名</label><input id="uFullName"></div>
+    <div class="form-row"><label>角色</label><select id="uRole"><option>user</option><option>admin</option><option>ops</option></select></div>
+    <div class="form-row"><label>状态</label><select id="uStatus"><option>active</option><option>inactive</option><option>suspended</option></select></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px">
+      <button class="btn btn-outline" onclick="closeUserModal()">取消</button>
+      <button class="btn btn-primary" onclick="saveUser()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- key modal -->
+<div class="modal" id="keyModal">
+  <div class="box">
+    <h3 id="keyModalTitle">创建 API 密钥</h3>
+    <div class="form-row"><label>用户 ID</label><input id="kUserId" type="number" value="1"></div>
+    <div class="form-row"><label>密钥值</label><input id="kKey" placeholder="sk-live-..."></div>
+    <div class="form-row"><label>描述</label><input id="kDesc"></div>
+    <div class="form-row"><label>状态</label><select id="kStatus"><option>active</option><option>inactive</option></select></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px">
+      <button class="btn btn-outline" onclick="closeKeyModal()">取消</button>
+      <button class="btn btn-primary" onclick="saveKey()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- pool modal -->
+<div class="modal" id="poolModal">
+  <div class="box">
+    <h3 id="poolModalTitle">添加账号</h3>
+    <div class="form-row"><label>供应商类型</label><select id="pType"><option>openai</option><option>anthropic</option><option>azure</option></select></div>
+    <div class="form-row"><label>账号 ID</label><input id="pAccountId" placeholder="sk-openai-..."></div>
+    <div class="form-row"><label>凭证 JSON</label><input id="pCredentials" placeholder="示例: sk-**** / https://..."></div>
+    <div class="form-row"><label>总配额</label><input id="pQuota" type="number" value="1000000"></div>
+    <div class="form-row"><label>已用配额</label><input id="pUsed" type="number" value="0"></div>
+    <div class="form-row"><label>状态</label><select id="pStatus"><option>active</option><option>inactive</option></select></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px">
+      <button class="btn btn-outline" onclick="closePoolModal()">取消</button>
+      <button class="btn btn-primary" onclick="savePool()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- strategy modal -->
+<div class="modal" id="strategyModal">
+  <div class="box">
+    <h3 id="strategyModalTitle">新增调度策略</h3>
+    <div class="form-row"><label>名称</label><input id="stName" placeholder="轮询策略"></div>
+    <div class="form-row"><label>描述</label><input id="stDesc"></div>
+    <div class="form-row"><label>策略配置 JSON</label><input id="stConfig" placeholder="示例: round_robin"></div>
+    <div class="form-row"><label>创建人 ID</label><input id="stCreatedBy" type="number" value="1"></div>
+    <div class="form-row"><label>状态</label><select id="stStatus"><option>active</option><option>inactive</option></select></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px">
+      <button class="btn btn-outline" onclick="closeStrategyModal()">取消</button>
+      <button class="btn btn-primary" onclick="saveStrategy()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- billing modal -->
+<div class="modal" id="billingModal">
+  <div class="box">
+    <h3 id="billingModalTitle">新增账单</h3>
+    <div class="form-row"><label>用户 ID</label><input id="bUserId" type="number" value="1"></div>
+    <div class="form-row"><label>账期</label><input id="bPeriod" type="month"></div>
+    <div class="form-row"><label>请求数</label><input id="bCount" type="number" value="0"></div>
+    <div class="form-row"><label>总金额</label><input id="bAmount" type="number" step="0.0001" value="0"></div>
+    <div class="form-row"><label>状态</label><select id="bStatus"><option>pending</option><option>paid</option><option>failed</option></select></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px">
+      <button class="btn btn-outline" onclick="closeBillingModal()">取消</button>
+      <button class="btn btn-primary" onclick="saveBilling()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- recharge modal -->
+<div class="modal" id="rechargeModal">
+  <div class="box">
+    <h3 id="rechargeModalTitle">新增充值</h3>
+    <div class="form-row"><label>用户 ID</label><input id="rUserId" type="number" value="1"></div>
+    <div class="form-row"><label>金额</label><input id="rAmount" type="number" step="0.01" value="0"></div>
+    <div class="form-row"><label>支付方式</label><input id="rMethod" value="支付宝"></div>
+    <div class="form-row"><label>交易号</label><input id="rTxn" placeholder="TXN..."></div>
+    <div class="form-row"><label>状态</label><select id="rStatus"><option>completed</option><option>pending</option><option>failed</option></select></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px">
+      <button class="btn btn-outline" onclick="closeRechargeModal()">取消</button>
+      <button class="btn btn-primary" onclick="saveRecharge()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- config modal -->
+<div class="modal" id="configModal">
+  <div class="box">
+    <h3 id="configModalTitle">编辑配置</h3>
+    <div class="form-row"><label>配置 Key</label><input id="cKey"></div>
+    <div class="form-row"><label>配置值 JSON</label><input id="cValue"></div>
+    <div class="form-row"><label>描述</label><input id="cDesc"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px">
+      <button class="btn btn-outline" onclick="closeConfigModal()">取消</button>
+      <button class="btn btn-primary" onclick="saveConfig()">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">操作成功</div>
+
+<script>
+const API = 'http://localhost:3000/api';
+let editing = { type: null, id: null };
+
+function show(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(a=>a.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  const el = document.querySelector('.nav-item[onclick="show(\''+id+'\')"]');
+  if(el){ el.classList.add('active'); }
+}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}
+function $id(id){return document.getElementById(id)}
+function jparse(s,fb){try{return JSON.parse(s||'{}')}catch(e){return fb||{}}}
+async function api(path,opts={}){
+  try{
+    const res=await fetch(API+path,{headers:{'Content-Type':'application/json',...opts.headers},...opts});
+    if(res.status===404) return null;
+    return await res.json();
+  }catch(e){ return null; }
+}
+function badgeStatus(s){const c={active:'badge-active',inactive:'badge-inactive',suspended:'badge-suspended',pending:'badge-pending'}[s]||'badge-inactive';return `<span class="badge ${c}">${s}</span>`}
+function pillType(t){const c={openai:'pill-openai',anthropic:'pill-anthropic',azure:'pill-azure'}[t]||'';return `<span class="pill ${c}">${t}</span>`}
+
+async function loadStats(){
+  const d=await api('/stats');
+  if(d){
+    document.getElementById('s-users').textContent=d.users;
+    document.getElementById('s-apikeys').textContent=d.apiKeys;
+    document.getElementById('s-requests').textContent=d.requests;
+    document.getElementById('s-cost').textContent=d.totalCost;
+    document.getElementById('apiStatus').textContent='后端已连接';
+    document.getElementById('apiStatus').style.color='#10b981';
+  }else{
+    document.getElementById('apiStatus').textContent='后端未连接（演示模式）';
+    document.getElementById('apiStatus').style.color='#ef4444';
+  }
+}
+loadStats();
+
+async function loadUsers(){
+  const d=await api('/users');
+  const b=document.getElementById('usersBody');b.innerHTML='';
+  (d||[]).forEach(u=>{
+    b.innerHTML+=`<tr><td>${u.id}</td><td>${u.username}</td><td>${u.email}</td><td>${u.full_name||'-'}</td><td>${u.role}</td><td>${badgeStatus(u.status)}</td><td>${(u.created_at||'').slice(0,16)}</td><td><button class="btn btn-outline btn-sm" onclick="editUser(${u.id})">编辑</button><button class="btn btn-danger btn-sm" onclick="del('users',${u.id},loadUsers)">删</button></td></tr>`;
+  });
+}
+function openUserModal(){editing.type='users';editing.id=null;document.getElementById('userModalTitle').textContent='新增用户';['uUsername','uEmail','uPassword','uFullName'].forEach(k=>$id(k).value='');$id('uRole').value='user';$id('uStatus').value='active';document.getElementById('userModal').classList.add('open')}
+function editUser(id){editing.type='users';editing.id=id;const tr=event.target.closest('tr');const cells=tr.children;document.getElementById('userModalTitle').textContent='编辑用户';$id('uUsername').value=cells[1].textContent;$id('uEmail').value=cells[2].textContent;$id('uFullName').value=cells[3].textContent;$id('uRole').value=cells[4].textContent;$id('uStatus').value=cells[5].textContent.trim();document.getElementById('userModal').classList.add('open')}
+function closeUserModal(){document.getElementById('userModal').classList.remove('open')}
+async function saveUser(){
+  const payload={username:$id('uUsername').value,email:$id('uEmail').value,password_hash:$id('uPassword').value||'demo',full_name:$id('uFullName').value,role:$id('uRole').value,status:$id('uStatus').value};
+  const res=editing.id?await api('/users/'+editing.id,{method:'PUT',body:JSON.stringify(payload)}):await api('/users',{method:'POST',body:JSON.stringify(payload)});
+  if(res){closeUserModal();loadUsers();toast('用户保存成功');}else toast('保存失败，后端不可用');
+}
+async function loadKeys(){
+  const d=await api('/api-keys');
+  const users=await api('/users');
+  const b=document.getElementById('keysBody');b.innerHTML='';
+  (d||[]).forEach(k=>{
+    const user=users?users.find(x=>x.id===k.user_id):null;
+    b.innerHTML+=`<tr><td>${k.id}</td><td><code style="font-size:11px">${k.key_hash}</code></td><td>${user?user.username:'-'}</td><td>${k.description||'-'}</td><td>${badgeStatus(k.status)}</td><td>${(k.created_at||'').slice(0,16)}</td><td><button class="btn btn-outline btn-sm" onclick="editKey(${k.id})">编辑</button><button class="btn btn-danger btn-sm" onclick="del('api-keys',${k.id},loadKeys)">删</button></td></tr>`;
+  });
+}
+function openKeyModal(){editing.type='apiKeys';editing.id=null;document.getElementById('keyModalTitle').textContent='创建 API 密钥';$id('kUserId').value='1';$id('kKey').value='';$id('kDesc').value='';$id('kStatus').value='active';document.getElementById('keyModal').classList.add('open')}
+function editKey(id){editing.type='apiKeys';editing.id=id;const tr=event.target.closest('tr');const cells=tr.children;document.getElementById('keyModalTitle').textContent='编辑 API 密钥';$id('kUserId').value='';$id('kKey').value=cells[1].textContent;$id('kDesc').value=cells[3].textContent;$id('kStatus').value=cells[4].textContent.trim();document.getElementById('keyModal').classList.add('open')}
+function closeKeyModal(){document.getElementById('keyModal').classList.remove('open')}
+async function saveKey(){
+  const payload={user_id:Number($id('kUserId').value),key_hash:$id('kKey').value,description:$id('kDesc').value,status:$id('kStatus').value};
+  const res=editing.id?await api('/api-keys/'+editing.id,{method:'PUT',body:JSON.stringify(payload)}):await api('/api-keys',{method:'POST',body:JSON.stringify(payload)});
+  if(res){closeKeyModal();loadKeys();toast('密钥保存成功');}else toast('保存失败，后端不可用');
+}
+async function loadPool(){
+  const d=await api('/account-pool');
+  const b=document.getElementById('poolBody');b.innerHTML='';
+  (d||[]).forEach(p=>{
+    const pct=p.usage_quota?Math.round(p.used_quota/p.usage_quota*100):0;
+    b.innerHTML+=`<tr><td>${p.id}</td><td>${pillType(p.account_type)}</td><td>${p.account_id}</td><td><div style="font-size:11px">${pct}%</div><div style="height:4px;background:#e2e8f0;border-radius:2px;margin-top:2px"><div style="height:100%;background:var(--brand);width:${Math.min(pct,100)}%;border-radius:2px"></div></div></td><td>${badgeStatus(p.status)}</td><td>${p.used_quota}/${p.usage_quota}</td><td><button class="btn btn-outline btn-sm" onclick="editPool(${p.id})">编辑</button><button class="btn btn-danger btn-sm" onclick="del('account-pool',${p.id},loadPool)">删</button></td></tr>`;
+  });
+}
+function openPoolModal(){editing.type='accountPool';editing.id=null;document.getElementById('poolModalTitle').textContent='添加账号';$id('pType').value='openai';$id('pAccountId').value='';$id('pCredentials').value='';$id('pQuota').value='1000000';$id('pUsed').value='0';$id('pStatus').value='active';document.getElementById('poolModal').classList.add('open')}
+function editPool(id){editing.type='accountPool';editing.id=id;const tr=event.target.closest('tr');const cells=tr.children;document.getElementById('poolModalTitle').textContent='编辑账号';$id('pType').value=cells[1].textContent.trim();$id('pAccountId').value=cells[2].textContent;$id('pCredentials').value='';$id('pQuota').value=cells[5].textContent.split('/')[0];$id('pUsed').value=cells[5].textContent.split('/')[1];$id('pStatus').value=cells[4].textContent.trim();document.getElementById('poolModal').classList.add('open')}
+function closePoolModal(){document.getElementById('poolModal').classList.remove('open')}
+async function savePool(){
+  const payload={account_type:$id('pType').value,account_id:$id('pAccountId').value,credentials:jparse($id('pCredentials').value),status:$id('pStatus').value,usage_quota:Number($id('pQuota').value),used_quota:Number($id('pUsed').value)};
+  const res=editing.id?await api('/account-pool/'+editing.id,{method:'PUT',body:JSON.stringify(payload)}):await api('/account-pool',{method:'POST',body:JSON.stringify(payload)});
+  if(res){closePoolModal();loadPool();toast('账号保存成功');}else toast('保存失败，后端不可用');
+}
+async function loadStrategies(){
+  const d=await api('/scheduling-strategies');
+  const b=document.getElementById('strategiesBody');b.innerHTML='';
+  (d||[]).forEach(s=>{
+    b.innerHTML+=`<tr><td>${s.id}</td><td>${s.name}</td><td>${s.description||'-'}</td><td><code style="font-size:11px">${JSON.stringify(s.strategy_config)}</code></td><td>${badgeStatus(s.status)}</td><td><button class="btn btn-outline btn-sm" onclick="editStrategy(${s.id})">编辑</button><button class="btn btn-danger btn-sm" onclick="del('scheduling-strategies',${s.id},loadStrategies)">删</button></td></tr>`;
+  });
+}
+function openStrategyModal(){editing.type='strategies';editing.id=null;document.getElementById('strategyModalTitle').textContent='新增调度策略';$id('stName').value='';$id('stDesc').value='';$id('stConfig').value='';$id('stCreatedBy').value='1';$id('stStatus').value='active';document.getElementById('strategyModal').classList.add('open')}
+function editStrategy(id){editing.type='strategies';editing.id=id;const tr=event.target.closest('tr');const cells=tr.children;document.getElementById('strategyModalTitle').textContent='编辑策略';$id('stName').value=cells[1].textContent;$id('stDesc').value=cells[2].textContent;$id('stConfig').value=cells[3].textContent;$id('stStatus').value=cells[4].textContent.trim();document.getElementById('strategyModal').classList.add('open')}
+function closeStrategyModal(){document.getElementById('strategyModal').classList.remove('open')}
+async function saveStrategy(){
+  const payload={name:$id('stName').value,description:$id('stDesc').value,strategy_config:jparse($id('stConfig').value),status:$id('stStatus').value,created_by:Number($id('stCreatedBy').value)};
+  const res=editing.id?await api('/scheduling-strategies/'+editing.id,{method:'PUT',body:JSON.stringify(payload)}):await api('/scheduling-strategies',{method:'POST',body:JSON.stringify(payload)});
+  if(res){closeStrategyModal();loadStrategies();toast('策略保存成功');}else toast('保存失败，后端不可用');
+}
+async function loadRequests(){
+  const d=await api('/requests');
+  const b=document.getElementById('requestsBody');b.innerHTML='';
+  (d||[]).slice(0,15).forEach(r=>{
+    b.innerHTML+=`<tr><td>${r.id}</td><td>${r.request_url}</td><td>${r.request_method}</td><td>${r.response_status||'-'}</td><td>${r.response_time_ms||'-'} ms</td><td>${r.cost||'-'}</td><td>${(r.created_at||'').slice(0,16)}</td></tr>`;
+  });
+}
+async function loadBilling(){
+  const d=await api('/billing');
+  const b=document.getElementById('billingBody');b.innerHTML='';
+  (d||[]).forEach(bl=>{
+    b.innerHTML+=`<tr><td>${bl.id}</td><td>${bl.user_id}</td><td>${bl.billing_period}</td><td>${bl.request_count}</td><td>${bl.total_cost}</td><td>${badgeStatus(bl.status)}</td><td><button class="btn btn-outline btn-sm" onclick="editBilling(${bl.id})">编辑</button><button class="btn btn-danger btn-sm" onclick="del('billing',${bl.id},loadBilling)">删</button></td></tr>`;
+  });
+}
+function openBillingModal(){editing.type='billing';editing.id=null;document.getElementById('billingModalTitle').textContent='新增账单';$id('bUserId').value='1';$id('bPeriod').value='';$id('bCount').value='0';$id('bAmount').value='0';$id('bStatus').value='pending';document.getElementById('billingModal').classList.add('open')}
+function editBilling(id){editing.type='billing';editing.id=id;const tr=event.target.closest('tr');const cells=tr.children;document.getElementById('billingModalTitle').textContent='编辑账单';$id('bUserId').value=cells[1].textContent;$id('bPeriod').value=cells[2].textContent;$id('bCount').value=cells[3].textContent;$id('bAmount').value=cells[4].textContent;$id('bStatus').value=cells[5].textContent.trim();document.getElementById('billingModal').classList.add('open')}
+function closeBillingModal(){document.getElementById('billingModal').classList.remove('open')}
+async function saveBilling(){
+  const payload={user_id:Number($id('bUserId').value),billing_period:$id('bPeriod').value,request_count:Number($id('bCount').value),total_cost:Number($id('bAmount').value),status:$id('bStatus').value};
+  const res=editing.id?await api('/billing/'+editing.id,{method:'PUT',body:JSON.stringify(payload)}):await api('/billing',{method:'POST',body:JSON.stringify(payload)});
+  if(res){closeBillingModal();loadBilling();toast('账单保存成功');}else toast('保存失败，后端不可用');
+}
+async function loadRecharges(){
+  const d=await api('/recharges');
+  const b=document.getElementById('rechargesBody');b.innerHTML='';
+  (d||[]).forEach(r=>{
+    b.innerHTML+=`<tr><td>${r.id}</td><td>${r.user_id}</td><td>${r.amount}</td><td>${r.payment_method}</td><td>${r.transaction_id}</td><td>${badgeStatus(r.status)}</td><td>${(r.created_at||'').slice(0,16)}</td><td><button class="btn btn-outline btn-sm" onclick="editRecharge(${r.id})">编辑</button><button class="btn btn-danger btn-sm" onclick="del('recharges',${r.id},loadRecharges)">删</button></td></tr>`;
+  });
+}
+function openRechargeModal(){editing.type='recharges';editing.id=null;document.getElementById('rechargeModalTitle').textContent='新增充值';$id('rUserId').value='1';$id('rAmount').value='0';$id('rMethod').value='支付宝';$id('rTxn').value='';$id('rStatus').value='completed';document.getElementById('rechargeModal').classList.add('open')}
+function editRecharge(id){editing.type='recharges';editing.id=id;const tr=event.target.closest('tr');const cells=tr.children;document.getElementById('rechargeModalTitle').textContent='编辑充值';$id('rUserId').value=cells[1].textContent;$id('rAmount').value=cells[2].textContent;$id('rMethod').value=cells[3].textContent;$id('rTxn').value=cells[4].textContent;$id('rStatus').value=cells[5].textContent.trim();document.getElementById('rechargeModal').classList.add('open')}
+function closeRechargeModal(){document.getElementById('rechargeModal').classList.remove('open')}
+async function saveRecharge(){
+  const payload={user_id:Number($id('rUserId').value),amount:Number($id('rAmount').value),payment_method:$id('rMethod').value,transaction_id:$id('rTxn').value,status:$id('rStatus').value};
+  const res=editing.id?await api('/recharges/'+editing.id,{method:'PUT',body:JSON.stringify(payload)}):await api('/recharges',{method:'POST',body:JSON.stringify(payload)});
+  if(res){closeRechargeModal();loadRecharges();toast('充值记录保存成功');}else toast('保存失败，后端不可用');
+}
+async function loadConfig(){
+  const d=await api('/system-config');
+  const b=document.getElementById('configBody');b.innerHTML='';
+  (d||[]).forEach(c=>{
+    b.innerHTML+=`<tr><td>${c.id}</td><td>${c.config_key}</td><td><code style="font-size:11px">${JSON.stringify(c.config_value)}</code></td><td>${c.description||'-'}</td><td>${(c.updated_at||'').slice(0,16)}</td><td><button class="btn btn-outline btn-sm" onclick="editConfig(${c.id})">编辑</button></td></tr>`;
+  });
+}
+function openConfigModal(id){editing.type='config';editing.id=id||null;document.getElementById('configModalTitle').textContent=id?'编辑配置':'新增配置';$id('cKey').value='';$id('cValue').value='';$id('cDesc').value='';if(id){const row=await api('/system-config/'+id);if(row){$id('cKey').value=row.config_key;$id('cValue').value=JSON.stringify(row.config_value);$id('cDesc').value=row.description||''}}document.getElementById('configModal').classList.add('open')}
+function editConfig(id){openConfigModal(id)}
+function closeConfigModal(){document.getElementById('configModal').classList.remove('open')}
+async function saveConfig(){
+  const payload={config_key:$id('cKey').value,config_value:jparse($id('cValue').value),description:$id('cDesc').value};
+  const res=editing.id?await api('/system-config/'+editing.id,{method:'PUT',body:JSON.stringify(payload)}):await api('/system-config',{method:'POST',body:JSON.stringify(payload)});
+  if(res){closeConfigModal();loadConfig();toast('配置保存成功');}else toast('保存失败，后端不可用');
+}
+function del(table,id,cb){if(!confirm('确定删除？'))return;api('/'+table+'/'+id,{method:'DELETE'}).then(r=>{if(r!==null){cb();toast('已删除');}else toast('删除失败，后端不可用');});}
+function init(){loadUsers();loadKeys();loadPool();loadStrategies();loadRequests();loadBilling();loadRecharges();loadConfig();}
+init();
+</script>
+</body>
+</html>

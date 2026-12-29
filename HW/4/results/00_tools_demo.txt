@@ -1,0 +1,24 @@
+第四次作业 Part 0：内置工具调用方法测试（Calculator / TavilySearchResults）
+============================================================
+[1] Calculator 工具（数学计算）
+  name: calculator
+  description: 执行算术表达式并返回结果，例如 (124 + 356) * 7.2 -> 3456.0
+  args: {"expression": {"description": "算术表达式，例如 (124 + 356) * 7.2", "title": "Expression", "type": "string"}}
+  调用: calculator.invoke({"expression": "(124 + 356) * 7.2"})
+  返回: 3456.0
+  调用: calculator.invoke({"expression": "2 ** 10"})
+  返回: 1024
+============================================================
+[2] Tavily 搜索工具（TavilySearchResults，联网搜索）
+  后端: SimulatedSearchTool（未配置 TAVILY_API_KEY，确定性降级模拟）；配置 Key 后 build_search_tool() 返回 TavilySearchResults
+  name: tavily_search_results
+  description: 确定性降级搜索工具（未配置 TAVILY_API_KEY 时使用）：返回模拟搜索结果
+  args: {"query": {"description": "search query to look up", "title": "Query", "type": "string"}}
+  调用: tavily_search_results.invoke({"query": "2026年福建厦门的高校数量有多少？"})
+  返回: [
+  {
+    "title": "厦门市普通高等学校数量(所)历年数据",
+    "url": "https://www.oweidata.com/projectDetail/county/350200/city_school/ptgdxx_mun",
+    "content": "2026年：17所；2025年：17所；2024年：16所。"
+  }
+]

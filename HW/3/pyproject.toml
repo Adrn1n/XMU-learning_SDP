@@ -1,0 +1,16 @@
+[project]
+name = "rag3"
+version = "0.1.0"
+description = "厦门大学招生问答 RAG（第三次作业）"
+requires-python = ">=3.14"
+dependencies = [
+    "langchain>=1.0",
+    "langchain-community>=0.4",
+    "langchain-text-splitters>=1.0",
+    "faiss-cpu>=1.7",
+    "pillow>=10.0",
+    "dashscope>=2.0",
+]
+
+[tool.pdm]
+distribution = false

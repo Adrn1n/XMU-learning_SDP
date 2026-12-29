@@ -1,0 +1,29 @@
+{
+  "id": "b55f2ee23",
+  "name": "final full rerun after embedding_test rewrite",
+  "command": "cd /workspace/2 && { python3 load_docs.py > /tmp/f1.log 2>&1; echo \"load_docs exit=$?\"; python3 split_docs.py > /tmp/f2.log 2>&1; echo \"split exit=$?\"; python3 embedding_test.py > /tmp/f3.log 2>&1; echo \"embedding exit=$?\"; python3 vector_db_test.py > /tmp/f4.log 2>&1; echo \"vector exit=$?\"; printf '厦大在哪里\\n系统退出\\n' | python3 rag_system.py > /tmp/f5.log 2>&1; echo \"rag exit=$?\"; python3 gen_screenshots.py > /tmp/f6.log 2>&1; echo \"shots exit=$?\"; } > /tmp/final_run2.log 2>&1; echo ALLDONE >> /tmp/final_run2.log",
+  "description": "Final full rerun of all homework scripts",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a2b7a9-3798-750c-bc40-9f64b936024f-2245/b55f2ee23.output",
+  "cwd": "/workspace",
+  "startTime": 1798388173766,
+  "endTime": 1798388244820,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 30270,
+  "bytesWritten": 0,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 1500,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/sh",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "posix"
+  }
+}

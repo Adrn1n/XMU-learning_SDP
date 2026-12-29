@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>OneKey 聚合云 — 移动端控制台</title>
+<style>
+  :root{
+    --brand:#6366f1; --brand-dark:#4f46e5; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+    --bg:#f8fafc; --card:#ffffff; --success:#10b981; --danger:#ef4444;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans SC",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+  a{color:var(--brand);text-decoration:none}
+  .bar{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);z-index:20;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:700}
+  .bar .sub{font-size:12px;color:var(--muted);font-weight:400}
+  .wrap{padding:0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+  .card h2{font-size:15px;font-weight:700;margin-bottom:6px}
+  .card p{font-size:13px;color:var(--muted)}
+  .row{display:flex;justify-content:space-between;align-items:center}
+  .big{font-size:26px;font-weight:800;color:var(--brand)}
+  .lbl{font-size:12px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .tile{background:linear-gradient(180deg,#fff,#fbfcfd);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .tile .v{font-size:17px;font-weight:700;margin-top:4px}
+  .btn{display:block;width:100%;padding:12px;border-radius:12px;border:none;font-size:15px;font-weight:600;cursor:pointer;text-align:center}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-outline{border:1px solid var(--line);background:#fff;color:var(--ink);margin-top:8px}
+  .list{border-top:1px solid var(--line)}
+  .item{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
+  .item .t{font-size:14px;font-weight:600}
+  .item .s{font-size:12px;color:var(--muted)}
+  .badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600}
+  .bg{background:#dcfce7;color:#166534}
+  .badge.warn{background:#fef3c7;color:#92400e}
+  .badge.err{background:#fee2e2;color:#991b1b}
+  .badge.used{background:#e2e8f0;color:#475569}
+  .pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600}
+  .pill-openai{background:#e0e7ff;color:#3730a3}
+  .pill-anthropic{background:#fce7f3;color:#9d174d}
+  .pill-azure{background:#e0f7fa;color:#006064}
+  .progress{height:6px;background:#e2e8f0;border-radius:4px;overflow:hidden;margin-top:6px}
+  .progress .fill{height:100%;background:var(--brand)}
+  .input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:14px;margin-bottom:10px;background:#fff}
+  .label{font-size:12px;color:var(--muted);margin-bottom:6px;display:block}
+  .empty{text-align:center;color:var(--muted);padding:24px}
+  .tabbar{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;z-index:30;padding:8px 0}
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);font-size:11px;text-decoration:none}
+  .tab.active{color:var(--brand)}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--success);box-shadow:0 0 0 4px rgba(16,185,129,.2)}
+  .hdruser{display:flex;align-items:center;gap:10px}
+  .avatar{width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="hdruser"><div class="avatar">U</div><div><div style="font-size:14px;font-weight:700" id="mUser">演示用户</div><div class="sub">OneKey 移动控制台</div></div></div>
+  <a class="btn btn-outline" style="width:auto;padding:6px 12px;font-size:13px" onclick="location.reload()">刷新</a>
+</div>
+
+<div class="wrap">
+  <!-- 概览 -->
+  <section id="tab-home" style="padding-bottom:80px">
+    <div class="card">
+      <div class="row"><div><div class="lbl">总消耗（本月）</div><div class="big" id="mCost">¥0.0000</div></div><div style="text-align:right"><div class="lbl">请求数</div><div class="big" id="mReq">0</div></div></div>
+      <div class="grid">
+        <div class="tile"><div class="lbl">API 密钥</div><div class="v" id="mKeys">0</div></div>
+        <div class="tile"><div class="lbl">平均耗时</div><div class="v" id="mRt">0 ms</div></div>
+      </div>
+      <div class="row" style="margin-top:12px"><div class="badge bg">账户正常</div><div style="text-align:right"><div class="badge warn">2 条待处理账单</div></div></div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:14px;font-weight:700;margin-bottom:10px">账号池使用情况</div>
+      <div id="mPool"></div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:14px;font-weight:700;margin-bottom:10px">最近请求</div>
+      <div id="mRecent" class="list"></div>
+    </div>
+  </section>
+
+  <!-- 密钥 -->
+  <section id="tab-keys" style="display:none;padding-bottom:80px">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><div class="lbl" style="font-size:15px;font-weight:700">我的 API 密钥</div><div class="badge used" style="font-size:10px">共 2 条</div></div>
+    <div id="mKeysList" class="list"></div>
+    <button class="btn btn-primary" onclick="alert('演示环境：请在管理后台 admin/index.html 创建密钥。')">创建新密钥</button>
+  </section>
+
+  <!-- 充值 -->
+  <section id="tab-recharge" style="display:none;padding-bottom:80px">
+    <div class="card">
+      <div style="font-size:15px;font-weight:700;margin-bottom:10px">账户充值</div>
+      <div class="label">充值金额（元）</div>
+      <input id="rAmount" class="input" type="number" step="0.01" placeholder="例如 100.00">
+      <div class="label">支付方式</div>
+      <input id="rMethod" class="input" value="支付宝">
+      <div class="label">交易号</div>
+      <input id="rTxn" class="input" placeholder="交易流水号">
+      <button class="btn btn-primary" onclick="doRecharge()">立即充值</button>
+      <button class="btn btn-outline" onclick="loadRecharges()">查看充值记录</button>
+    </div>
+    <div id="mRechargeList" style="margin-top:10px"></div>
+  </section>
+
+  <!-- 账单 -->
+  <section id="tab-billing" style="display:none;padding-bottom:80px">
+    <div style="font-size:15px;font-weight:700;margin-bottom:12px">我的账单</div>
+    <div id="mBillingList" class="list"></div>
+    <div class="empty" id="mBillingEmpty" style="display:none">暂无账单</div>
+  </section>
+
+  <!-- 设置 -->
+  <section id="tab-settings" style="display:none;padding-bottom:80px">
+    <div class="card">
+      <div style="font-size:15px;font-weight:700;margin-bottom:10px">账户设置</div>
+      <div class="item"><div><div class="t">用户名</div><div class="s">demo_user</div></div><span class="badge used">active</span></div>
+      <div class="item"><div><div class="t">角色</div><div class="s">普通用户</div></div><span class="badge used">user</span></div>
+      <div class="item"><div><div class="t">邮箱</div><div class="s">demo@onekey.cloud</div></div><a style="color:var(--brand);font-size:12px">修改</a></div>
+    </div>
+    <div class="card">
+      <div style="font-size:15px;font-weight:700;margin-bottom:10px">关于</div>
+      <div class="item"><div><div class="t">版本</div><div class="s">1.0.0</div></div></div>
+      <div class="item"><div><div class="t">系统</div><div class="s">OneKey 聚合云</div></div></div>
+      <div class="item"><div><div class="t">后端 API</div><div class="s">localhost:3000</div></div></div>
+    </div>
+    <button class="btn btn-outline" style="margin-top:16px" onclick="alert('已退出登录（演示）')">退出登录</button>
+  </section>
+</div>
+
+<div class="tabbar">
+  <a class="tab active" onclick="switchTab('home')">概览</a>
+  <a class="tab" onclick="switchTab('keys')">密钥</a>
+  <a class="tab" onclick="switchTab('recharge')">充值</a>
+  <a class="tab" onclick="switchTab('billing')">账单</a>
+  <a class="tab" onclick="switchTab('settings')">设置</a>
+</div>
+
+<script>
+const API='http://localhost:3000/api';
+function show(id){document.querySelectorAll('section').forEach(s=>s.style.display='none');document.getElementById('tab-'+id).style.display='';document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));event.target.classList.add('active');}
+function $id(id){return document.getElementById(id)}
+async function api(path,opts={}){
+  try{const r=await fetch(API+path,{headers:{'Content-Type':'application/json',...opts.headers},...opts});if(r.status===404)return null;return await r.json()}catch(e){return null}
+}
+async function loadHome(){
+  const stats=await api('/stats');
+  if(stats){
+    $id('mCost').textContent='¥'+(stats.totalCost||0).toFixed(4);
+    $id('mReq').textContent=stats.requests;
+  }
+  const pool=await api('/account-pool');
+  const pb=$id('mPool');pb.innerHTML='';
+  (pool||[]).forEach(p=>{
+    const pct=p.usage_quota?Math.round(p.used_quota/p.usage_quota*100):0;
+    pb.innerHTML+=`<div class="item"><div><div class="t">${p.account_type}</div><div class="s">${p.account_id}</div></div><div><div class="badge ${p.status==='active'?'bg':'used'}">${p.status}</div><div class="lbl" style="margin-top:2px">${p.used_quota}/${p.usage_quota}</div><div class="progress"><div class="fill" style="width:${Math.min(pct,100)}%"></div></div></div></div>`;
+  });
+  const req=await api('/requests');
+  const rb=$id('mRecent');rb.innerHTML='';
+  (req||[]).slice(0,5).reverse().forEach(r=>{
+    rb.innerHTML+=`<div class="item"><div><div class="t">${r.request_method} ${r.request_url.split('/').pop()}</div><div class="s">${(r.created_at||'').slice(0,16)}</div></div><div>${r.response_status||'-'} · ${r.response_time_ms||'-'}ms</div></div>`;
+  });
+}
+async function loadKeys(){
+  const d=await api('/api-keys');
+  const b=$id('mKeysList');b.innerHTML='';
+  (d||[]).forEach(k=>{
+    b.innerHTML+=`<div class="item"><div><div class="t">${k.key_hash}</div><div class="s">用户 ${k.user_id} · ${k.status}</div></div><span class="badge ${k.status==='active'?'bg':'used'}">${k.status}</span></div>`;
+  });
+}
+async function loadRecharges(){
+  const d=await api('/recharges');
+  const b=$id('mRechargeList');b.innerHTML='';
+  (d||[]).forEach(r=>{
+    b.innerHTML+=`<div class="item"><div><div class="t">¥${r.amount}</div><div class="s">${r.payment_method} · ${r.transaction_id}</div></div><span class="badge ${r.status==='completed'?'bg':'warn'}">${r.status}</span></div>`;
+  });
+}
+async function loadBilling(){
+  const d=await api('/billing');
+  const b=$id('mBillingList');const e=$id('mBillingEmpty');
+  if(!d||d.length===0){b.style.display='none';e.style.display='';return}
+  b.style.display='';e.style.display='none';b.innerHTML='';
+  d.forEach(bl=>{
+    b.innerHTML+=`<div class="item"><div><div class="t">${bl.billing_period}</div><div class="s">${bl.request_count} 次请求</div></div><div>¥${bl.total_cost}</div></div>`;
+  });
+}
+async function doRecharge(){
+  const amt=Number($id('rAmount').value);const method=$id('rMethod').value;const txn=$id('rTxn').value;
+  if(!amt||!txn){return alert('请填写金额与交易号')}
+  const r=await api('/recharges',{method:'POST',body:JSON.stringify({user_id:2,amount:amt,payment_method:method,transaction_id:txn,status:'completed'})});
+  if(r){alert('充值成功');$id('rAmount').value='';$id('rTxn').value='';loadRecharges();loadHome();}else alert('后端不可用，请先启动 backend/server.js');
+}
+loadHome();loadKeys();
+</script>
+</body>
+</html>

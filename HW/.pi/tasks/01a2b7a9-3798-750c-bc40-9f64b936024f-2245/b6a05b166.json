@@ -1,0 +1,29 @@
+{
+  "id": "b6a05b166",
+  "name": "full rerun of homework scripts",
+  "command": "cd /workspace/2 && { python3 load_docs.py > /tmp/run1.log 2>&1; echo \"load_docs exit=$?\"; python3 split_docs.py > /tmp/run2.log 2>&1; echo \"split exit=$?\"; python3 embedding_test.py > /tmp/run3.log 2>&1; echo \"embedding exit=$?\"; python3 vector_db_test.py > /tmp/run4.log 2>&1; echo \"vector exit=$?\"; printf '厦大在哪里\\n招生简章内容\\n系统退出\\n' | python3 rag_system.py > /tmp/run5.log 2>&1; echo \"rag exit=$?\"; python3 gen_screenshots.py > /tmp/run6.log 2>&1; echo \"shots exit=$?\"; } > /tmp/full_run.log 2>&1; echo ALLDONE >> /tmp/full_run.log",
+  "description": "Run all second-homework scripts end to end",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a2b7a9-3798-750c-bc40-9f64b936024f-2245/b6a05b166.output",
+  "cwd": "/workspace",
+  "startTime": 1798386343004,
+  "endTime": 1798386410923,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 25422,
+  "bytesWritten": 0,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 1500,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/sh",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "posix"
+  }
+}

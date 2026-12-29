@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.idea/
+*.iml
+target/
+build/
+__pycache__/
+2/assets/fonts/*.ttc
+core.*

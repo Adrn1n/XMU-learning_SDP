@@ -1,0 +1,29 @@
+{
+  "id": "b30f99013",
+  "name": "playwright install chromium",
+  "command": "pip install -q -i https://pypi.tuna.tsinghua.edu.cn/simple playwright && python3 -m playwright install chromium --with-deps > /tmp/pw_install.log 2>&1; echo EXIT=$?; tail -5 /tmp/pw_install.log",
+  "description": "Install playwright and chromium browser",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a2b7a9-3798-750c-bc40-9f64b936024f-2245/b30f99013.output",
+  "cwd": "/workspace",
+  "startTime": 1798380606490,
+  "endTime": 1798380621859,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 9673,
+  "bytesWritten": 549,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 1800,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/sh",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "posix"
+  }
+}
